@@ -61,4 +61,17 @@ class Country {
   String get capitalName {
     return capitals.isEmpty ? 'No registrada' : capitals.join(', ');
   }
+
+  String get regionName {
+    const regions = {
+      'Americas': 'América',
+      'Europe': 'Europa',
+      'Africa': 'África',
+      'Asia': 'Asia',
+      'Oceania': 'Oceanía',
+      'Antarctic': 'Antártida',
+    };
+
+    return regions[region] ?? region;
+  }
 }

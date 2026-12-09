@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'country_detail_screen.dart';
+
 import '../models/country.dart';
 import '../services/country_service.dart';
 import '../widgets/country_card.dart';
@@ -142,7 +144,20 @@ class _CountriesScreenState extends State<CountriesScreen> {
                     ),
                     itemCount: countries.length,
                     itemBuilder: (context, index) {
-                      return CountryCard(country: countries[index]);
+                      final country = countries[index];
+
+                      return InkWell(
+                        borderRadius: BorderRadius.circular(16),
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (context) =>
+                                  CountryDetailScreen(country: country),
+                            ),
+                          );
+                        },
+                        child: CountryCard(country: country),
+                      );
                     },
                   ),
                 ),

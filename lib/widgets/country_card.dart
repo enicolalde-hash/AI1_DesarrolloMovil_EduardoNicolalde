@@ -7,19 +7,7 @@ class CountryCard extends StatelessWidget {
 
   const CountryCard({super.key, required this.country});
 
-  String get regionName {
-    const regions = {
-      'Americas': 'América',
-      'Europe': 'Europa',
-      'Africa': 'África',
-      'Asia': 'Asia',
-      'Oceania': 'Oceanía',
-      'Antarctic': 'Antártida',
-    };
-
-    return regions[country.region] ?? country.region;
-  }
-
+  // Imagen alternativa cuando la bandera no está disponible.
   Widget _flagPlaceholder() {
     return Container(
       width: 76,
@@ -56,7 +44,10 @@ class CountryCard extends StatelessWidget {
                       },
                     ),
             ),
+
             const SizedBox(width: 16),
+
+            // Información principal del destino.
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,14 +60,18 @@ class CountryCard extends StatelessWidget {
                       color: Color(0xFF23323D),
                     ),
                   ),
+
                   const SizedBox(height: 4),
+
                   Text(
                     country.capitalName,
                     style: const TextStyle(color: Colors.black54),
                   ),
+
                   const SizedBox(height: 5),
+
                   Text(
-                    regionName,
+                    country.regionName,
                     style: const TextStyle(
                       color: Color(0xFF124C49),
                       fontWeight: FontWeight.w500,
@@ -85,6 +80,8 @@ class CountryCard extends StatelessWidget {
                 ],
               ),
             ),
+
+            const Icon(Icons.chevron_right, color: Color(0xFF124C49)),
           ],
         ),
       ),
