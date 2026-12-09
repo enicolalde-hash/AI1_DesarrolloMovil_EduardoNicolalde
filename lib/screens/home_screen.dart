@@ -18,7 +18,6 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-
               // Presentación de la aplicación
               Container(
                 padding: const EdgeInsets.all(25),
@@ -51,10 +50,7 @@ class HomeScreen extends StatelessWidget {
                     Text(
                       'Cada destino tiene algo nuevo por descubrir.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color(0xFFF4F1E8),
-                        fontSize: 15,
-                      ),
+                      style: TextStyle(color: Color(0xFFF4F1E8), fontSize: 15),
                     ),
                   ],
                 ),

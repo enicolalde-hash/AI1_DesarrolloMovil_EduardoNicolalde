@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'screens/home_screen.dart';
 
 void main() {
@@ -15,9 +16,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF124C49),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF124C49)),
         scaffoldBackgroundColor: const Color(0xFFF4F1E8),
         useMaterial3: true,
       ),
