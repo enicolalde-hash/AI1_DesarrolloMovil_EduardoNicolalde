@@ -1,3 +1,5 @@
+import 'countries_screen.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -82,14 +84,22 @@ class HomeScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const ListTile(
-                  leading: Icon(
+                child: ListTile(
+                  leading: const Icon(
                     Icons.public,
                     color: Color(0xFF124C49),
                     size: 35,
                   ),
-                  title: Text('Explorador de países'),
-                  subtitle: Text('Próximamente'),
+                  title: const Text('Explorador de países'),
+                  subtitle: const Text('Descubre nuevos destinos'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => const CountriesScreen(),
+                      ),
+                    );
+                  },
                 ),
               ),
             ],

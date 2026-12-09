@@ -5,9 +5,9 @@ import 'package:http/http.dart' as http;
 import '../models/country.dart';
 
 class CountryService {
-  final http.Client? _client;
+  final http.Client? client;
 
-  CountryService({http.Client? client}) : _client = client;
+  CountryService({this.client});
 
   static const _host = 'restcountries.conventus.de';
 
@@ -18,7 +18,7 @@ class CountryService {
   Future<List<Country>> fetchCountries() async {
     final url = Uri.https(_host, '/v3.1/all', {'fields': _fields});
 
-    final response = await (_client?.get(url) ?? http.get(url)).timeout(
+    final response = await (client?.get(url) ?? http.get(url)).timeout(
       const Duration(seconds: 15),
     );
 
