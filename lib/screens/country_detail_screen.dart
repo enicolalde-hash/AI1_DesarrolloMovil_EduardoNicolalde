@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/country.dart';
+import '../widgets/favorite_button.dart';
 
 class CountryDetailScreen extends StatelessWidget {
   final Country country;
@@ -45,6 +46,7 @@ class CountryDetailScreen extends StatelessWidget {
         title: Text(country.name),
         backgroundColor: const Color(0xFF124C49),
         foregroundColor: Colors.white,
+        actions: [FavoriteButton(country: country)],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
