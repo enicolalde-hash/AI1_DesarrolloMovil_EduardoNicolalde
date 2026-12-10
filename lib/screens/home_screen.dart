@@ -1,4 +1,5 @@
 import 'countries_screen.dart';
+import 'favorites_screen.dart';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -97,6 +98,31 @@ class HomeScreen extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (context) => const CountriesScreen(),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                color: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.favorite,
+                    color: Color(0xFF124C49),
+                    size: 35,
+                  ),
+                  title: const Text('Mis destinos'),
+                  subtitle: const Text('Consulta tus países favoritos'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => const FavoritesScreen(),
                       ),
                     );
                   },
