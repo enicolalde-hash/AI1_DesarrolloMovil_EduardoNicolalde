@@ -1,5 +1,6 @@
 import 'countries_screen.dart';
 import 'favorites_screen.dart';
+import 'journal_screen.dart';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -123,6 +124,31 @@ class HomeScreen extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (context) => const FavoritesScreen(),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                color: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.book_outlined,
+                    color: Color(0xFF124C49),
+                    size: 35,
+                  ),
+                  title: const Text('Mi bitácora'),
+                  subtitle: const Text('Tus planes y recuerdos de viaje'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => const JournalScreen(),
                       ),
                     );
                   },
