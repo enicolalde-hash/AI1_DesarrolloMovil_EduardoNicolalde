@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controllers/journal_controller.dart';
 import '../models/travel_entry.dart';
+import 'journal_form_screen.dart';
 
 class JournalScreen extends StatelessWidget {
   final JournalController? controller;
@@ -114,6 +115,23 @@ class JournalScreen extends StatelessWidget {
     );
   }
 
+  Future<void> _openForm(
+    BuildContext context,
+    JournalController journal,
+  ) async {
+    final entry = await Navigator.of(context).push<TravelEntry>(
+      MaterialPageRoute<TravelEntry>(
+        builder: (context) => const JournalFormScreen(),
+      ),
+    );
+    if (!context.mounted || entry == null) return;
+
+    journal.add(entry);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Registro agregado a tu bitácora.')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final journal = controller ?? JournalController.shared;
@@ -123,6 +141,13 @@ class JournalScreen extends StatelessWidget {
         title: const Text('Mi bitácora'),
         backgroundColor: const Color(0xFF124C49),
         foregroundColor: Colors.white,
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _openForm(context, journal),
+        backgroundColor: const Color(0xFF124C49),
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: const Text('Nuevo registro'),
       ),
       body: SafeArea(
         child: AnimatedBuilder(
@@ -139,6 +164,7 @@ class JournalScreen extends StatelessWidget {
                     child: entries.isEmpty
                         ? _empty()
                         : ListView.builder(
+                            padding: const EdgeInsets.only(bottom: 76),
                             itemCount: entries.length,
                             itemBuilder: (context, index) =>
                                 _entryCard(entries[index]),
