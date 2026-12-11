@@ -22,7 +22,22 @@ class TravelEntry {
     required this.createdAt,
   });
 
-  // Prepara una entrada para su futuro almacenamiento local.
+  // Conserva la identidad y fecha original al editar un viaje.
+  TravelEntry copyWith({
+    String? destination,
+    String? notes,
+    TravelStatus? status,
+  }) {
+    return TravelEntry(
+      id: id,
+      destination: destination ?? this.destination,
+      notes: notes ?? this.notes,
+      status: status ?? this.status,
+      createdAt: createdAt,
+    );
+  }
+
+  // Prepara una entrada para su almacenamiento local.
   Map<String, dynamic> toJson() => {
     'id': id,
     'destination': destination,

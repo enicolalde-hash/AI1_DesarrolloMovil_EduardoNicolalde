@@ -2,10 +2,60 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/travel_entry.dart';
 
+enum _JournalAction { status, edit, delete }
+
 class JournalEntryCard extends StatelessWidget {
   final TravelEntry entry;
 
-  const JournalEntryCard({super.key, required this.entry});
+  final VoidCallback? onChangeStatus;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
+
+  const JournalEntryCard({
+    super.key,
+    required this.entry,
+    this.onChangeStatus,
+    this.onEdit,
+    this.onDelete,
+  });
+
+  Widget _actions() {
+    final visited = entry.status == TravelStatus.visited;
+    return PopupMenuButton<_JournalAction>(
+      tooltip: 'Opciones de ${entry.destination}',
+      enabled: onChangeStatus != null || onEdit != null || onDelete != null,
+      onSelected: (action) {
+        switch (action) {
+          case _JournalAction.status:
+            onChangeStatus?.call();
+            break;
+          case _JournalAction.edit:
+            onEdit?.call();
+            break;
+          case _JournalAction.delete:
+            onDelete?.call();
+            break;
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _JournalAction.status,
+          enabled: onChangeStatus != null,
+          child: Text(visited ? 'Marcar por visitar' : 'Marcar como visitado'),
+        ),
+        PopupMenuItem(
+          value: _JournalAction.edit,
+          enabled: onEdit != null,
+          child: const Text('Editar registro'),
+        ),
+        PopupMenuItem(
+          value: _JournalAction.delete,
+          enabled: onDelete != null,
+          child: const Text('Eliminar registro'),
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +90,7 @@ class JournalEntryCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                _actions(),
               ],
             ),
             const SizedBox(height: 8),

@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../models/travel_entry.dart';
 
 class JournalFormScreen extends StatefulWidget {
-  const JournalFormScreen({super.key});
+  final TravelEntry? initialEntry;
+
+  const JournalFormScreen({super.key, this.initialEntry});
 
   @override
   State<JournalFormScreen> createState() => _JournalFormScreenState();
@@ -14,6 +16,17 @@ class _JournalFormScreenState extends State<JournalFormScreen> {
   final _destination = TextEditingController();
   final _notes = TextEditingController();
   TravelStatus _status = TravelStatus.planned;
+
+  @override
+  void initState() {
+    super.initState();
+    final entry = widget.initialEntry;
+    if (entry != null) {
+      _destination.text = entry.destination;
+      _notes.text = entry.notes;
+      _status = entry.status;
+    }
+  }
 
   @override
   void dispose() {
@@ -49,11 +62,11 @@ class _JournalFormScreenState extends State<JournalFormScreen> {
 
     final now = DateTime.now().toUtc();
     final entry = TravelEntry(
-      id: now.microsecondsSinceEpoch.toString(),
+      id: widget.initialEntry?.id ?? now.microsecondsSinceEpoch.toString(),
       destination: _destination.text.trim(),
       notes: _notes.text.trim(),
       status: _status,
-      createdAt: now,
+      createdAt: widget.initialEntry?.createdAt ?? now,
     );
 
     Navigator.of(context).pop(entry);
@@ -75,7 +88,9 @@ class _JournalFormScreenState extends State<JournalFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Registrar viaje'),
+        title: Text(
+          widget.initialEntry == null ? 'Registrar viaje' : 'Editar viaje',
+        ),
         backgroundColor: const Color(0xFF124C49),
         foregroundColor: Colors.white,
       ),

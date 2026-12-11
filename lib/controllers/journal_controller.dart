@@ -48,6 +48,39 @@ class JournalController extends ChangeNotifier {
     return _saveEntries([..._entries, entry]);
   }
 
+  Future<bool> update(TravelEntry entry) async {
+    if (_busy || !_loaded) return false;
+    final index = _entries.indexWhere((item) => item.id == entry.id);
+    if (index == -1) return _notFound();
+
+    final updated = List<TravelEntry>.of(_entries);
+    updated[index] = _entries[index].copyWith(
+      destination: entry.destination,
+      notes: entry.notes,
+      status: entry.status,
+    );
+    return _saveEntries(updated);
+  }
+
+  Future<bool> changeStatus(String id, TravelStatus status) async {
+    if (_busy || !_loaded) return false;
+    final index = _entries.indexWhere((item) => item.id == id);
+    if (index == -1) return _notFound();
+    return update(_entries[index].copyWith(status: status));
+  }
+
+  Future<bool> remove(String id) async {
+    if (_busy || !_loaded) return false;
+    if (!_entries.any((item) => item.id == id)) return _notFound();
+    return _saveEntries(_entries.where((item) => item.id != id).toList());
+  }
+
+  bool _notFound() {
+    _error = 'El registro ya no existe.';
+    notifyListeners();
+    return false;
+  }
+
   // Actualiza el estado visible solo si el guardado fue exitoso.
   Future<bool> _saveEntries(List<TravelEntry> updated) async {
     _busy = true;

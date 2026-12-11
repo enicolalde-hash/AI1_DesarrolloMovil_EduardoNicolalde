@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../controllers/journal_controller.dart';
 import '../models/travel_entry.dart';
 import '../widgets/journal_entry_card.dart';
+import '../widgets/journal_summary.dart';
 import 'journal_form_screen.dart';
 
 class JournalScreen extends StatefulWidget {
@@ -24,94 +25,73 @@ class _JournalScreenState extends State<JournalScreen> {
     _journal.load();
   }
 
-  Widget _summary(int count) {
-    final label = count == 1 ? 'registro de viaje' : 'registros de viaje';
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: const Color(0xFF124C49),
-        borderRadius: BorderRadius.circular(20),
+  Future<void> _openForm([TravelEntry? original]) async {
+    if (_journal.busy) return;
+    final entry = await Navigator.of(context).push<TravelEntry>(
+      MaterialPageRoute<TravelEntry>(
+        builder: (context) => JournalFormScreen(initialEntry: original),
       ),
-      child: Column(
-        children: [
-          const Icon(Icons.book_outlined, size: 36, color: Color(0xFFDCAB52)),
-          const SizedBox(height: 10),
-          Text(
-            '$count $label',
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 23,
-              fontWeight: FontWeight.bold,
-            ),
+    );
+    if (!mounted || entry == null) return;
+    await _saveEntry(entry, editing: original != null);
+  }
+
+  Future<void> _saveEntry(TravelEntry entry, {required bool editing}) async {
+    final success = await (editing
+        ? _journal.update(entry)
+        : _journal.add(entry));
+    _showResult(
+      success,
+      editing ? 'Registro actualizado.' : 'Registro guardado en tu bitácora.',
+      retry: editing ? null : () => _saveEntry(entry, editing: false),
+    );
+  }
+
+  Future<void> _changeStatus(TravelEntry entry) async {
+    final status = entry.status == TravelStatus.planned
+        ? TravelStatus.visited
+        : TravelStatus.planned;
+    final success = await _journal.changeStatus(entry.id, status);
+    _showResult(success, 'Estado actualizado: ${status.label}.');
+  }
+
+  Future<void> _delete(TravelEntry entry) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Eliminar registro'),
+        content: Text('¿Eliminar ${entry.destination} de tu bitácora?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
           ),
-          const SizedBox(height: 8),
-          const Text(
-            'Tus planes y recuerdos de viaje en un solo lugar.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Color(0xFFF4F1E8)),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Eliminar'),
           ),
         ],
       ),
     );
+    if (!mounted || confirmed != true) return;
+    final success = await _journal.remove(entry.id);
+    _showResult(success, 'Registro eliminado.');
   }
 
-  Widget _empty() {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.edit_note, size: 56, color: Color(0xFF124C49)),
-            SizedBox(height: 16),
-            Text(
-              'Tu bitácora está vacía',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Aquí podrás registrar los destinos que sueñas conocer '
-              'y las experiencias de tus viajes.',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<void> _openForm() async {
-    final entry = await Navigator.of(context).push<TravelEntry>(
-      MaterialPageRoute<TravelEntry>(
-        builder: (context) => const JournalFormScreen(),
-      ),
-    );
-    if (!mounted || entry == null) return;
-    await _saveEntry(entry);
-  }
-
-  Future<void> _saveEntry(TravelEntry entry) async {
-    final success = await _journal.add(entry);
+  void _showResult(bool success, String message, {VoidCallback? retry}) {
     if (!mounted) return;
-
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
         content: Text(
           success
-              ? 'Registro guardado en tu bitácora.'
-              : _journal.error ?? 'No se pudo guardar el registro.',
+              ? message
+              : _journal.error ?? 'No se pudo realizar el cambio.',
         ),
-        action: success
-            ? null
-            : SnackBarAction(
-                label: 'Reintentar',
-                onPressed: () => _saveEntry(entry),
-              ),
+        action: !success && retry != null
+            ? SnackBarAction(label: 'Reintentar', onPressed: retry)
+            : null,
       ),
     );
   }
@@ -144,18 +124,27 @@ class _JournalScreenState extends State<JournalScreen> {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          _summary(entries.length),
+          JournalSummary(count: entries.length),
           if (_journal.busy) const LinearProgressIndicator(),
           const SizedBox(height: 12),
           Expanded(
             child: entries.isEmpty
-                ? _empty()
+                ? const JournalEmptyState()
                 : ListView.builder(
                     padding: const EdgeInsets.only(bottom: 76),
                     itemCount: entries.length,
                     itemBuilder: (context, index) => JournalEntryCard(
                       key: ValueKey(entries[index].id),
                       entry: entries[index],
+                      onChangeStatus: _journal.busy
+                          ? null
+                          : () => _changeStatus(entries[index]),
+                      onEdit: _journal.busy
+                          ? null
+                          : () => _openForm(entries[index]),
+                      onDelete: _journal.busy
+                          ? null
+                          : () => _delete(entries[index]),
                     ),
                   ),
           ),
