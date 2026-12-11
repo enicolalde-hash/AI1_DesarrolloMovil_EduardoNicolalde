@@ -161,7 +161,7 @@ Los aportes se gestionan mediante ramas independientes y Pull Requests. Las revi
 
 ## Uso de IA
 
-Se utilizó ChatGPT como herramienta de apoyo para organizar la arquitectura del proyecto, realizar consultas sobre Dart y Flutter, conocer librerías y paquetes, generar ejemplos, archivos de código y pruebas, resolver errores y orientar la documentación.
+Se utilizó ChatGPT como herramienta de apoyo para organizar la arquitectura del proyecto, realizar consultas sobre Dart y Flutter, conocer librerías y paquetes, revisar ejemplos, resolver errores y orientar la documentación.
 
 Los cambios se incorporaron y validaron de forma progresiva mediante Visual Studio Code y el emulador Android. Los avances se registraron con GitHub Desktop. La declaración de uso de IA del informe de evidencias complementará este resumen.
 
