@@ -65,7 +65,7 @@ Al cierre funcional, las seis pantallas registraron entre 148 y 206 líneas tras
 
 | Tecnología o paquete | Uso |
 |---|---|
-| Flutter y Dart (SDK requerido: ^3.14.0) | Aplicación móvil, asincronía y null safety |
+| Flutter 3.50.1 y Dart 3.14.0 (SDK requerido: ^3.14.0) | Aplicación móvil, asincronía y null safety |
 | `material_ui: ^1.1.0` | Componentes de interfaz |
 | `http: ^1.6.0` | Peticiones HTTP y MockClient en las pruebas |
 | `shared_preferences: ^2.5.6` | Almacenamiento de datos y preferencias locales |
@@ -141,13 +141,17 @@ await expectLater(service.fetchCountries(), throwsA(isA<Exception>()));
 
 El fragmento simula una respuesta HTTP 503 sin llamar al servidor real. El servicio recibe un cliente HTTP como dependencia y la prueba espera que la consulta genere una excepción. Para las pruebas de almacenamiento se utilizan objetos simulados que permiten comprobar los resultados sin escribir en los datos reales de Android.
 
+### Resultado de las pruebas
+
+La ejecución compartida por el estudiante al cierre funcional registró 38 pruebas superadas (`+38: All tests passed!`). El análisis estático informó dos advertencias `must_be_immutable` en los auxiliares de pruebas; la corrección se incorpora en esta actualización y queda pendiente repetir `flutter analyze` y `flutter test`.
+
 ### Fuentes para la lectura y síntesis personal
 
 1. Flutter. (s. f.). *Testing Flutter apps*. https://docs.flutter.dev/testing/overview
 2. Flutter. (s. f.). *An introduction to unit testing*. https://docs.flutter.dev/cookbook/testing/unit/introduction
 3. Flutter. (s. f.). *An introduction to widget testing*. https://docs.flutter.dev/cookbook/testing/widget/introduction
 
-**Pendiente del autor antes de la entrega:** leer las tres fuentes, confirmar que el tema no se repite en el equipo, escribir con sus palabras qué aprendió al comparar las pruebas unitarias y de widgets, explicar la dificultad del archivo de prueba vacío y su solución, y consignar el resultado real de la ejecución final. Las fuentes anteriores son sugerencias verificadas para realizar la investigación personal; no se afirma que el estudiante ya las leyó.
+**Pendiente del autor antes de la entrega:** leer las tres fuentes, confirmar que el tema no se repite en el equipo, escribir con sus palabras qué aprendió al comparar las pruebas unitarias y de widgets, explicar la dificultad del archivo de prueba vacío y su solución, y comprobar nuevamente los resultados tras corregir las advertencias del análisis estático. Las fuentes anteriores son sugerencias verificadas para realizar la investigación personal; no se afirma que el estudiante ya las leyó.
 
 ## 8. Colaboración
 
@@ -162,9 +166,11 @@ Se incorporarán los enlaces y resultados reales después de la revisión y fusi
 
 ## 9. Uso de IA
 
-Se utilizó ChatGPT como apoyo durante el desarrollo: organización de la arquitectura, ejemplos y generación de código Dart, creación de archivos y paquetes ZIP de implementación, preparación de pruebas, explicación de errores y orientación para la documentación. El estudiante incorporó los archivos en su entorno, ejecutó la aplicación y las pruebas, revisó los resultados, propuso cambios funcionales y publicó los commits mediante GitHub Desktop.
+Se utilizó ChatGPT como herramienta de apoyo para organizar la arquitectura del proyecto, realizar consultas sobre Dart y Flutter, conocer librerías y paquetes, revisar ejemplos y propuestas de código (incluidos archivos Dart y pruebas), resolver errores y orientar las pruebas y la documentación.
 
-La declaración final debe identificar con precisión las partes asistidas, los prompts utilizados, las modificaciones personales realizadas y los archivos o commits correspondientes. Se completará y firmará por el estudiante en la última página del informe PDF. La revisión de código de los compañeros será realizada por el estudiante, conforme al enunciado.
+Los cambios, incluidos los archivos de actualización preparados con asistencia, se incorporaron y validaron de forma progresiva mediante Visual Studio Code y el emulador Android, registrando cada avance con GitHub Desktop.
+
+La declaración final detallará las partes asistidas, los prompts, las modificaciones personales y los archivos o commits correspondientes. El estudiante la completará y firmará en el informe PDF. Los comentarios de revisión de los PR de compañeros serán propios.
 
 ## 10. Enlaces de entrega
 

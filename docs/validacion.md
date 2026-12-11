@@ -13,7 +13,7 @@ Base funcional: commit `f6ee1e9` (17 commits publicados).
 | R5 | Indicador de carga, mensaje de error y reintento en el código | Pendiente evidencia visual de error y reintento |
 | R6 | Favoritos y bitácora recuperados después de cerrar y abrir | Validado por el estudiante |
 | R7 | Formulario y registros creados con ambos estados | Falta captura de campos inválidos |
-| R8 | Seis pantallas por debajo de 250 líneas | Medición registrada; falta resultado final de analyze |
+| R8 | Seis pantallas por debajo de 250 líneas | Medición registrada; dos advertencias detectadas, corrección pendiente de verificar |
 
 ## Medición de líneas compartida por el estudiante
 
@@ -27,7 +27,7 @@ Base funcional: commit `f6ee1e9` (17 commits publicados).
 | journal_screen.dart | 177 |
 | Total | 1083 |
 
-## Pruebas finales (completar tras ejecutar)
+## Resultados registrados y nueva validación
 
 ```powershell
 flutter --version
@@ -36,10 +36,14 @@ flutter test
 Get-ChildItem .\lib\screens\*.dart | ForEach-Object { [PSCustomObject]@{ Archivo = $_.Name; Lineas = (Get-Content $_.FullName).Count } }
 ```
 
-- Resultado de `flutter analyze`: pendiente.
-- Resultado de `flutter test`: 16 pruebas superadas en una ejecución anterior; 38 previstas en la versión funcional final, pendientes de confirmar.
-- Fecha y commit exactos de la ejecución final: pendiente.
+- Entorno comprobado: Flutter 3.50.1 (stable), Dart 3.14.0 y DevTools 2.61.0.
+- Resultado de `flutter analyze` antes de la corrección: dos advertencias `must_be_immutable` en `JournalTestPreferences` y `ThemeTestPreferences` (18,7 segundos).
+- Resultado de `flutter test` antes de la corrección: 38 pruebas superadas (`+38: All tests passed!`, 1 min 7 s).
+- Captura del historial: commit `984c91c`, con 18 commits publicados. La captura de terminal no identifica el hash exacto de la ejecución de las pruebas.
+- Nueva validación tras esta actualización: pendiente de ejecutar `flutter analyze` y `flutter test`.
 - Resultado de compilación APK: pendiente.
+
+La corrección conserva los indicadores de fallos simulados mediante propiedades que delegan en un mapa declarado `final`. Se mantienen las operaciones de lectura y escritura, así como la forma de configurar los fallos desde las pruebas. No se modifica el código de producción ni se desactiva la regla de análisis.
 
 ## Validación manual pendiente
 

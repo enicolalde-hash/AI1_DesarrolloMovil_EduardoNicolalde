@@ -4,8 +4,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 // Simula el dispositivo, sin modificar los datos reales del emulador.
 class JournalTestPreferences extends Fake implements SharedPreferencesAsync {
   final Map<String, List<String>> _data = {};
-  bool failOnRead = false;
-  bool failOnWrite = false;
+  // Los fallos se configuran solo para simular errores durante las pruebas.
+  final Map<String, bool> _failures = {};
+
+  bool get failOnRead => _failures['read'] ?? false;
+  set failOnRead(bool value) {
+    _failures['read'] = value;
+  }
+
+  bool get failOnWrite => _failures['write'] ?? false;
+  set failOnWrite(bool value) {
+    _failures['write'] = value;
+  }
 
   @override
   Future<List<String>?> getStringList(String key) async {
