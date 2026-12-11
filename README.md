@@ -2,7 +2,7 @@
 
 Aplicación móvil para conocer países y territorios, guardar destinos favoritos y llevar una bitácora de los viajes realizados o por realizar. Incluye modo claro y oscuro y permite consultar los datos guardados sin conexión.
 
-## 2. Autor y equipo
+## Autor y colaboradores
 
 | Dato | Información |
 |---|---|
@@ -12,17 +12,17 @@ Aplicación móvil para conocer países y territorios, guardar destinos favorito
 | Asignatura | Programación para Dispositivos Móviles (Programación IV) |
 | Docente | Gregorio Cruz |
 | Actividad | Actividad Integradora |
-| Colaboradores previstos para el equipo | [andresleto2014](https://github.com/andresleto2014), [robos-del](https://github.com/robos-del) |
+| Colaboradores | [andresleto2014](https://github.com/andresleto2014), [robos-del](https://github.com/robos-del) |
 
-Los usuarios indicados tienen acceso aceptado al repositorio. La identificación completa del equipo y la rotación de mejoras se confirmarán antes de la entrega.
+Los usuarios indicados cuentan con acceso al repositorio.
 
-## 3. Capturas de la aplicación
+## Capturas de la aplicación
 
-Capturas reales del emulador Android durante el desarrollo. Se recortó únicamente el entorno exterior de la ventana para presentar la aplicación. Algunas corresponden a commits anteriores al cierre funcional.
+Pantallas de RumboEC capturadas en el emulador Android durante el desarrollo.
 
 | Inicio claro | Inicio oscuro | Explorador |
 |:---:|:---:|:---:|
-| ![Inicio claro](docs/capturas/inicio-claro.png) | ![Inicio oscuro](docs/capturas/inicio-oscuro.png) | ![Busqueda por capital Quito](docs/capturas/explorador-busqueda.png) |
+| ![Inicio claro](docs/capturas/inicio-claro.png) | ![Inicio oscuro](docs/capturas/inicio-oscuro.png) | ![Búsqueda por capital Quito](docs/capturas/explorador-busqueda.png) |
 
 | Detalle de país | Mis destinos | Mi bitácora |
 |:---:|:---:|:---:|
@@ -30,13 +30,13 @@ Capturas reales del emulador Android durante el desarrollo. Se recortó únicame
 
 | Formulario de registro | Acciones de la bitácora |
 |:---:|:---:|
-| ![Formulario](docs/capturas/formulario.png) | ![Menu de acciones](docs/capturas/acciones-bitacora.png) |
+| ![Formulario](docs/capturas/formulario.png) | ![Menú de acciones](docs/capturas/acciones-bitacora.png) |
 
-## 4. Funcionalidades implementadas
+## Funcionalidades implementadas
 
 - Consulta de países y territorios mediante una API REST compatible con REST Countries v3.1. Durante las pruebas del proyecto se recuperaron 250 destinos.
 - Búsqueda por nombre, código o capital y filtrado por región.
-- Detalle con bandera, capital, población, idiomas y monedas; referencia al USD desde Ecuador. La información monetaria no sustituye recomendaciones de viaje ni confirma aceptación comercial del dólar.
+- Detalle con bandera, capital, población, idiomas y monedas, incluida una referencia a si el USD figura entre las monedas registradas del destino.
 - Gestión de favoritos con consulta local; las imágenes de banderas pueden requerir Internet.
 - Bitácora de viajes con creación, consulta, edición, cambio de estado y eliminación previa confirmación.
 - Formulario con validación de destino (3–60 caracteres) y notas (10–300 caracteres), descontando espacios al inicio y al final.
@@ -59,9 +59,9 @@ lib/
 test/            Pruebas unitarias y de widgets
 ```
 
-Al cierre funcional, las seis pantallas registraron entre 148 y 206 líneas tras la validación local. El registro de calidad se encuentra en [docs/validacion.md](docs/validacion.md).
+Las seis pantallas tienen entre 148 y 206 líneas de código, según la medición realizada al cierre funcional. Los resultados de las pruebas se encuentran en [docs/validacion.md](docs/validacion.md).
 
-## 5. Tecnologías y paquetes
+## Tecnologías y paquetes
 
 | Tecnología o paquete | Uso |
 |---|---|
@@ -83,7 +83,7 @@ https://restcountries.conventus.de/v3.1/all?fields=cca3,name,translations,capita
 
 La disponibilidad del explorador depende del servicio externo y de la conexión. Los registros locales son independientes de la API.
 
-## 6. Clonar y ejecutar
+## Clonar y ejecutar
 
 Requisitos: Flutter instalado con una versión de Dart compatible con `pubspec.yaml`, Android SDK y un emulador o dispositivo Android. El entorno de desarrollo utilizado es Windows.
 
@@ -118,13 +118,13 @@ flutter build apk --release
 
 La APK se genera normalmente en `build/app/outputs/flutter-apk/app-release.apk`.
 
-## 7. Investigación aplicada: pruebas automatizadas
+## Investigación aplicada: pruebas automatizadas
 
-**Tema propuesto para validar con el equipo:** pruebas unitarias y de widgets con Flutter. El enunciado exige al menos tres pruebas unitarias y una de widget. El repositorio incluye pruebas de modelos, consumo REST, filtros, favoritos, bitácora, formularios y tema visual.
+El tema aplicado en RumboEC es el uso de pruebas unitarias y de widgets con Flutter. Las pruebas abarcan los modelos, el consumo de la API, los filtros, los favoritos, la bitácora, el formulario y el cambio de tema.
 
-### Problema que se investiga
+### Objetivo de las pruebas
 
-Las modificaciones de una pantalla o servicio pueden afectar otras partes de la aplicación. Las pruebas permiten comprobar comportamientos concretos sin repetir manualmente todas las operaciones. `flutter_test` ya está declarado en `dev_dependencies`, y las pruebas se ejecutan con `flutter test`.
+Al modificar una pantalla o un servicio, es necesario comprobar que las funciones anteriores sigan trabajando correctamente. Las pruebas unitarias verifican la lógica de los modelos, servicios y controladores; las pruebas de widgets comprueban el comportamiento de la interfaz. El paquete `flutter_test` está configurado en `dev_dependencies` del archivo `pubspec.yaml`.
 
 ### Código aplicado en RumboEC
 
@@ -143,38 +143,30 @@ El fragmento simula una respuesta HTTP 503 sin llamar al servidor real. El servi
 
 ### Resultado de las pruebas
 
-La ejecución compartida por el estudiante al cierre funcional registró 38 pruebas superadas (`+38: All tests passed!`). El análisis estático informó dos advertencias `must_be_immutable` en los auxiliares de pruebas; la corrección se incorpora en esta actualización y queda pendiente repetir `flutter analyze` y `flutter test`.
+La ejecución registrada obtuvo 38 pruebas superadas en 1 minuto y 7 segundos (`+38: All tests passed!`). El análisis estático detectó dos advertencias `must_be_immutable` en los auxiliares de pruebas. Se ajustó la estructura de estos auxiliares sin desactivar la regla de análisis. La ejecución registrada corresponde a la versión anterior al ajuste.
 
-### Fuentes para la lectura y síntesis personal
+### Referencias técnicas
 
 1. Flutter. (s. f.). *Testing Flutter apps*. https://docs.flutter.dev/testing/overview
 2. Flutter. (s. f.). *An introduction to unit testing*. https://docs.flutter.dev/cookbook/testing/unit/introduction
 3. Flutter. (s. f.). *An introduction to widget testing*. https://docs.flutter.dev/cookbook/testing/widget/introduction
 
-**Pendiente del autor antes de la entrega:** leer las tres fuentes, confirmar que el tema no se repite en el equipo, escribir con sus palabras qué aprendió al comparar las pruebas unitarias y de widgets, explicar la dificultad del archivo de prueba vacío y su solución, y comprobar nuevamente los resultados tras corregir las advertencias del análisis estático. Las fuentes anteriores son sugerencias verificadas para realizar la investigación personal; no se afirma que el estudiante ya las leyó.
+## Colaboración
 
-## 8. Colaboración
+El proyecto se encuentra en un repositorio público de GitHub. El desarrollo funcional individual se completó en el commit [`f6ee1e9`](https://github.com/enicolalde-hash/AI1_DesarrolloMovil_EduardoNicolalde/commit/f6ee1e9).
 
-El repositorio es público y tiene colaboradores aceptados. El desarrollo funcional propio llegó al commit `f6ee1e9`, con 17 commits publicados. Los aportes se realizarán en ramas independientes y deberán quedar vinculados a Issues.
+Colaboradores con acceso confirmado: [andresleto2014](https://github.com/andresleto2014) y [robos-del](https://github.com/robos-del).
 
-| PR recibido | Autor | Mejora | Estado |
-|---|---|---|---|
-| Pendiente | Por confirmar | Mejora funcional | Por recibir y revisar |
-| Pendiente | Por confirmar | Mejora de calidad | Por recibir y revisar |
+Los aportes se gestionan mediante ramas independientes y Pull Requests. Las revisiones y los cambios incorporados pueden consultarse en el [historial de Pull Requests](https://github.com/enicolalde-hash/AI1_DesarrolloMovil_EduardoNicolalde/pulls?q=is%3Apr).
 
-Se incorporarán los enlaces y resultados reales después de la revisión y fusión por el propietario. No se registra ningún PR como realizado sin evidencia.
+## Uso de IA
 
-## 9. Uso de IA
+Se utilizó ChatGPT como herramienta de apoyo para organizar la arquitectura del proyecto, realizar consultas sobre Dart y Flutter, conocer librerías y paquetes, generar ejemplos, archivos de código y pruebas, resolver errores y orientar la documentación.
 
-Se utilizó ChatGPT como herramienta de apoyo para organizar la arquitectura del proyecto, realizar consultas sobre Dart y Flutter, conocer librerías y paquetes, revisar ejemplos y propuestas de código (incluidos archivos Dart y pruebas), resolver errores y orientar las pruebas y la documentación.
+Los cambios se incorporaron y validaron de forma progresiva mediante Visual Studio Code y el emulador Android. Los avances se registraron con GitHub Desktop. La declaración de uso de IA del informe de evidencias complementará este resumen.
 
-Los cambios, incluidos los archivos de actualización preparados con asistencia, se incorporaron y validaron de forma progresiva mediante Visual Studio Code y el emulador Android, registrando cada avance con GitHub Desktop.
-
-La declaración final detallará las partes asistidas, los prompts, las modificaciones personales y los archivos o commits correspondientes. El estudiante la completará y firmará en el informe PDF. Los comentarios de revisión de los PR de compañeros serán propios.
-
-## 10. Enlaces de entrega
+## Enlaces de entrega
 
 - [Repositorio público de RumboEC](https://github.com/enicolalde-hash/AI1_DesarrolloMovil_EduardoNicolalde)
 - [Historial de commits](https://github.com/enicolalde-hash/AI1_DesarrolloMovil_EduardoNicolalde/commits/main/)
-- [Releases del repositorio](https://github.com/enicolalde-hash/AI1_DesarrolloMovil_EduardoNicolalde/releases) — APK pendiente de generar y publicar tras las validaciones y la colaboración.
-- Video demostrativo: pendiente, si se utiliza como evidencia complementaria.
+- [Releases del repositorio](https://github.com/enicolalde-hash/AI1_DesarrolloMovil_EduardoNicolalde/releases) — sección de distribución de la aplicación. APK aún no confirmada como publicada.
