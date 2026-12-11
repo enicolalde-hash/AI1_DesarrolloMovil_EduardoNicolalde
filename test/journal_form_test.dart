@@ -4,17 +4,25 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ai1_desarrollo_movil/controllers/journal_controller.dart';
 import 'package:ai1_desarrollo_movil/models/travel_entry.dart';
 import 'package:ai1_desarrollo_movil/screens/journal_screen.dart';
+import 'package:ai1_desarrollo_movil/services/journal_storage_service.dart';
+
+import 'helpers/journal_test_preferences.dart';
 
 void main() {
   late JournalController controller;
 
-  setUp(() => controller = JournalController());
+  setUp(() {
+    controller = JournalController(
+      storage: JournalStorageService(preferences: JournalTestPreferences()),
+    );
+  });
   tearDown(() => controller.dispose());
 
   Future<void> openForm(WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(home: JournalScreen(controller: controller)),
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Nuevo registro'));
     await tester.pumpAndSettle();
   }
