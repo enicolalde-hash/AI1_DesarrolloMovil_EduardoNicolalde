@@ -51,7 +51,7 @@ class JournalEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.edit_note, size: 56, color: Color(0xFF124C49)),
+            Icon(Icons.edit_note, size: 56),
             SizedBox(height: 16),
             Text(
               'Tu bitácora está vacía',

@@ -7,22 +7,22 @@ class CountryCard extends StatelessWidget {
 
   const CountryCard({super.key, required this.country});
 
-  // Imagen alternativa cuando la bandera no está disponible.
-  Widget _flagPlaceholder() {
+  Widget _flagPlaceholder(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Container(
       width: 76,
       height: 52,
-      color: const Color(0xFFF4F1E8),
-      child: const Icon(Icons.public, color: Color(0xFF124C49)),
+      color: colors.surfaceContainerHighest,
+      child: Icon(Icons.public, color: colors.primary),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final flagUrl = country.flagUrl;
-
+    final colors = Theme.of(context).colorScheme;
     return Card(
-      color: Colors.white,
+      color: colors.surface,
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
@@ -32,56 +32,47 @@ class CountryCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: flagUrl == null || flagUrl.isEmpty
-                  ? _flagPlaceholder()
+                  ? _flagPlaceholder(context)
                   : Image.network(
                       flagUrl,
                       width: 76,
                       height: 52,
                       fit: BoxFit.cover,
                       semanticLabel: 'Bandera de ${country.name}',
-                      errorBuilder: (context, error, stackTrace) {
-                        return _flagPlaceholder();
-                      },
+                      errorBuilder: (context, error, stackTrace) =>
+                          _flagPlaceholder(context),
                     ),
             ),
-
             const SizedBox(width: 16),
-
-            // Información principal del destino.
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     country.name,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF23323D),
+                      color: colors.onSurface,
                     ),
                   ),
-
                   const SizedBox(height: 4),
-
                   Text(
                     country.capitalName,
-                    style: const TextStyle(color: Colors.black54),
+                    style: TextStyle(color: colors.onSurfaceVariant),
                   ),
-
                   const SizedBox(height: 5),
-
                   Text(
                     country.regionName,
-                    style: const TextStyle(
-                      color: Color(0xFF124C49),
+                    style: TextStyle(
+                      color: colors.primary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
               ),
             ),
-
-            const Icon(Icons.chevron_right, color: Color(0xFF124C49)),
+            Icon(Icons.chevron_right, color: colors.primary),
           ],
         ),
       ),

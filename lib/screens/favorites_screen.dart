@@ -90,7 +90,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.favorite_border, size: 56, color: Color(0xFF124C49)),
+            Icon(Icons.favorite_border, size: 56),
             SizedBox(height: 16),
             Text(
               'Todavía no tienes destinos favoritos',
@@ -158,7 +158,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           ),
                           IconButton(
                             tooltip: 'Quitar de favoritos',
-                            color: const Color(0xFF124C49),
+                            color: Theme.of(context).colorScheme.primary,
                             icon: const Icon(Icons.delete_outline),
                             onPressed: _controller.busy
                                 ? null

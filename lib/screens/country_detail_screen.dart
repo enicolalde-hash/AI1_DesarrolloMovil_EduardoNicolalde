@@ -10,28 +10,27 @@ class CountryDetailScreen extends StatelessWidget {
 
   String get populationText {
     final population = country.population;
-
-    if (population == null) {
-      return 'No registrada';
-    }
-
+    if (population == null) return 'No registrada';
     return population.toString().replaceAllMapped(
       RegExp(r'\B(?=(\d{3})+(?!\d))'),
       (match) => '.',
     );
   }
 
-  String listText(List<String> values) {
-    return values.isEmpty ? 'No registrados' : values.join(', ');
-  }
+  String listText(List<String> values) =>
+      values.isEmpty ? 'No registrados' : values.join(', ');
 
-  Widget flagPlaceholder() {
-    return const Icon(Icons.public, size: 100, color: Color(0xFFDCAB52));
-  }
+  Widget flagPlaceholder() =>
+      const Icon(Icons.public, size: 100, color: Color(0xFFDCAB52));
 
-  Widget infoItem(IconData icon, String title, String value) {
+  Widget infoItem(
+    BuildContext context,
+    IconData icon,
+    String title,
+    String value,
+  ) {
     return ListTile(
-      leading: Icon(icon, color: const Color(0xFF124C49)),
+      leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
       title: Text(title),
       subtitle: Text(value),
     );
@@ -40,7 +39,7 @@ class CountryDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final flagUrl = country.flagUrl;
-
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         title: Text(country.name),
@@ -72,9 +71,8 @@ class CountryDetailScreen extends StatelessWidget {
                               height: 120,
                               fit: BoxFit.contain,
                               semanticLabel: 'Bandera de ${country.name}',
-                              errorBuilder: (context, error, stackTrace) {
-                                return flagPlaceholder();
-                              },
+                              errorBuilder: (context, error, stackTrace) =>
+                                  flagPlaceholder(),
                             ),
                     ),
                     const SizedBox(height: 16),
@@ -101,36 +99,36 @@ class CountryDetailScreen extends StatelessWidget {
               const SizedBox(height: 22),
               const Text(
                 'Conoce el destino',
-                style: TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF23323D),
-                ),
+                style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
               Card(
-                color: Colors.white,
+                color: colors.surface,
                 child: Column(
                   children: [
                     infoItem(
+                      context,
                       Icons.location_city,
                       'Capital',
                       country.capitalName,
                     ),
                     const Divider(height: 1),
                     infoItem(
+                      context,
                       Icons.people_outline,
                       'Población registrada',
                       populationText,
                     ),
                     const Divider(height: 1),
                     infoItem(
+                      context,
                       Icons.language,
                       'Idiomas',
                       listText(country.languages),
                     ),
                     const Divider(height: 1),
                     infoItem(
+                      context,
                       Icons.account_balance_wallet_outlined,
                       'Monedas',
                       listText(country.currencies),
@@ -139,28 +137,24 @@ class CountryDetailScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 18),
-
               // Información de interés para usuarios ecuatorianos.
               Card(
-                color: const Color(0xFFEAE3CE),
+                color: colors.secondaryContainer,
                 child: Padding(
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(
+                      Row(
                         children: [
-                          Icon(
-                            Icons.explore_outlined,
-                            color: Color(0xFF124C49),
-                          ),
-                          SizedBox(width: 10),
+                          Icon(Icons.explore_outlined, color: colors.primary),
+                          const SizedBox(width: 10),
                           Text(
                             'Desde Ecuador',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF124C49),
+                              color: colors.primary,
                             ),
                           ),
                         ],
@@ -170,10 +164,9 @@ class CountryDetailScreen extends StatelessWidget {
                         country.currencies.isEmpty
                             ? 'No se dispone de información monetaria.'
                             : country.currencies.contains('USD')
-                            ? 'Entre las monedas registradas figura '
-                                  'el dólar estadounidense (USD).'
-                            : 'La información del destino no registra '
-                                  'el dólar estadounidense como moneda.',
+                            ? 'Entre las monedas registradas figura el dólar estadounidense (USD).'
+                            : 'La información del destino no registra el dólar estadounidense como moneda.',
+                        style: TextStyle(color: colors.onSecondaryContainer),
                       ),
                     ],
                   ),

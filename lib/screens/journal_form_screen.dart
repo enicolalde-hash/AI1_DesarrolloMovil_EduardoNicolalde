@@ -76,9 +76,9 @@ class _JournalFormScreenState extends State<JournalFormScreen> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      prefixIcon: Icon(icon, color: const Color(0xFF124C49)),
+      prefixIcon: Icon(icon, color: Theme.of(context).colorScheme.primary),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: Theme.of(context).colorScheme.surface,
       errorMaxLines: 3,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
     );
@@ -147,6 +147,7 @@ class _JournalFormScreenState extends State<JournalFormScreen> {
                 DropdownButtonFormField<TravelStatus>(
                   key: const ValueKey('journal-status'),
                   initialValue: _status,
+                  dropdownColor: Theme.of(context).colorScheme.surface,
                   decoration: _decoration(
                     'Estado del viaje',
                     Icons.explore_outlined,

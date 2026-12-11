@@ -17,9 +17,7 @@ class CountriesScreen extends StatefulWidget {
 class _CountriesScreenState extends State<CountriesScreen> {
   final CountryService _service = CountryService();
   final TextEditingController _searchController = TextEditingController();
-
   late Future<List<Country>> _countries;
-
   String _query = '';
   String? _region;
 
@@ -37,7 +35,6 @@ class _CountriesScreenState extends State<CountriesScreen> {
 
   void _retry() {
     _searchController.clear();
-
     setState(() {
       _query = '';
       _region = null;
@@ -47,14 +44,12 @@ class _CountriesScreenState extends State<CountriesScreen> {
 
   void _clearFilters() {
     _searchController.clear();
-
     setState(() {
       _query = '';
       _region = null;
     });
   }
 
-  // Mensajes para errores o búsquedas sin resultados.
   Widget _message(
     IconData icon,
     String message,
@@ -67,7 +62,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 56, color: const Color(0xFF124C49)),
+            Icon(icon, size: 56, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 16),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
@@ -78,10 +73,8 @@ class _CountriesScreenState extends State<CountriesScreen> {
     );
   }
 
-  // Abre el detalle del destino seleccionado.
   void _openCountry(Country country) {
     FocusScope.of(context).unfocus();
-
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => CountryDetailScreen(country: country),
@@ -91,7 +84,6 @@ class _CountriesScreenState extends State<CountriesScreen> {
 
   Widget _countryList(List<Country> countries) {
     final filtered = filterCountries(countries, query: _query, region: _region);
-
     return Column(
       children: [
         CountryExplorerHeader(
@@ -124,7 +116,6 @@ class _CountriesScreenState extends State<CountriesScreen> {
                   itemCount: filtered.length,
                   itemBuilder: (context, index) {
                     final country = filtered[index];
-
                     return InkWell(
                       borderRadius: BorderRadius.circular(16),
                       onTap: () => _openCountry(country),
@@ -161,19 +152,15 @@ class _CountriesScreenState extends State<CountriesScreen> {
                 ),
               );
             }
-
             if (snapshot.hasError) {
               return _message(
                 Icons.cloud_off,
-                'No pudimos consultar los destinos. '
-                    'Revisa tu conexión.',
+                'No pudimos consultar los destinos. Revisa tu conexión.',
                 'Reintentar',
                 _retry,
               );
             }
-
             final countries = snapshot.data ?? [];
-
             if (countries.isEmpty) {
               return _message(
                 Icons.public,
@@ -182,7 +169,6 @@ class _CountriesScreenState extends State<CountriesScreen> {
                 _retry,
               );
             }
-
             return _countryList(countries);
           },
         ),

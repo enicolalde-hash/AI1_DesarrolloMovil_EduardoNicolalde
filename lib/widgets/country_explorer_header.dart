@@ -22,7 +22,6 @@ class CountryExplorerHeader extends StatelessWidget {
 
   Widget _summary() {
     final total = countries.length;
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -60,7 +59,7 @@ class CountryExplorerHeader extends StatelessWidget {
     );
   }
 
-  Widget _searchField() {
+  Widget _searchField(BuildContext context) {
     return TextField(
       controller: controller,
       onChanged: onQueryChanged,
@@ -78,31 +77,31 @@ class CountryExplorerHeader extends StatelessWidget {
                 },
               ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: Theme.of(context).colorScheme.surface,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
       ),
     );
   }
 
-  Widget _regionSelector() {
+  Widget _regionSelector(BuildContext context) {
     final regions = <String, String>{
       for (final country in countries)
         if (country.region.isNotEmpty) country.region: country.regionName,
     };
-
     final entries = regions.entries.toList()
       ..sort((a, b) => a.value.compareTo(b.value));
-
+    final colors = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: selectedRegion ?? '',
           isExpanded: true,
+          dropdownColor: colors.surface,
           items: [
             const DropdownMenuItem(
               value: '',
@@ -113,9 +112,7 @@ class CountryExplorerHeader extends StatelessWidget {
                   DropdownMenuItem(value: entry.key, child: Text(entry.value)),
             ),
           ],
-          onChanged: (value) {
-            onRegionChanged(value == '' ? null : value);
-          },
+          onChanged: (value) => onRegionChanged(value == '' ? null : value),
         ),
       ),
     );
@@ -124,15 +121,14 @@ class CountryExplorerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final keyboardVisible = MediaQuery.of(context).viewInsets.bottom > 0;
-
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
           if (!keyboardVisible) ...[_summary(), const SizedBox(height: 12)],
-          _searchField(),
+          _searchField(context),
           const SizedBox(height: 8),
-          _regionSelector(),
+          _regionSelector(context),
         ],
       ),
     );

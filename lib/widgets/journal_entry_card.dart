@@ -64,7 +64,7 @@ class JournalEntryCard extends StatelessWidget {
     final month = date.month.toString().padLeft(2, '0');
 
     return Card(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -77,7 +77,7 @@ class JournalEntryCard extends StatelessWidget {
                   entry.status == TravelStatus.visited
                       ? Icons.check_circle_outline
                       : Icons.explore_outlined,
-                  color: const Color(0xFF124C49),
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -86,7 +86,6 @@ class JournalEntryCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF23323D),
                     ),
                   ),
                 ),
@@ -96,7 +95,7 @@ class JournalEntryCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               '${entry.status.label} · $day/$month/${date.year}',
-              style: const TextStyle(color: Color(0xFF124C49)),
+              style: TextStyle(color: Theme.of(context).colorScheme.primary),
             ),
             const SizedBox(height: 10),
             Text(entry.notes),
